@@ -1,63 +1,70 @@
-import styles from "./footer.module.css";
-
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
+  FiHeart,
   FiHome,
   FiUsers,
   FiCalendar,
-  FiMessageSquare,
-  FiCreditCard,
+  FiMail,
+  FiPhone,
+  FiMapPin,
 } from "react-icons/fi";
+import Logo from "../../assets/Logo.png";
+import styles from "./footer.module.css";
 
-export const Footer = () => {
-  const navItems = [
-    {
-      name: "Overview",
-      path: "/",
-      icon: FiHome,
-    },
-    {
-      name: "Patients",
-      path: "/dashboard",
-      icon: FiUsers,
-    },
-    {
-      name: "Schedule",
-      path: "/schedule",
-      icon: FiCalendar,
-    },
-    {
-      name: "Message",
-      path: "/message",
-      icon: FiMessageSquare,
-    },
-    {
-      name: "Transactions",
-      path: "/transaction",
-      icon: FiCreditCard,
-    },
-  ];
-
+const Footer = () => {
   return (
     <footer className={styles.footer}>
-      <nav className={styles.nav}>
-        {navItems.map((item) => {
-          const Icon = item.icon;
+      <div className={styles.footerContent}>
+        <div className={styles.brandSection}>
+          <Link to="/overview">
+            <img src={Logo} alt="TechCareLogo" />
+          </Link>
 
-          return (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              className={({ isActive }) =>
-                `${styles.navItem} ${isActive ? styles.active : ""}`
-              }
-            >
-              <Icon className={styles.icon} />
-              <span>{item.name}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+          <p>
+            Making healthcare management simpler, smarter, and more accessible.
+            Manage patient information and healthcare records with ease.
+          </p>
+
+          <div className={styles.tagline}>
+            <FiHeart />
+            <span>Care that makes a difference.</span>
+          </div>
+        </div>
+
+        <div className={styles.linksSection}>
+          <h3>Quick Links</h3>
+
+          <Link to="/overview">
+            <FiHome /> Dashboard
+          </Link>
+          <Link to="/dashboard">
+            <FiUsers /> Patients
+          </Link>
+          <Link to="/schedule">
+            <FiCalendar /> Appointments
+          </Link>
+        </div>
+
+        <div className={styles.contactSection}>
+          <h3>Contact Us</h3>
+
+          <p>
+            <FiMail /> support@patienttrack.com
+          </p>
+          <p>
+            <FiPhone /> +91 98765 43210
+          </p>
+          <p>
+            <FiMapPin /> Hyderabad, India
+          </p>
+        </div>
+      </div>
+
+      <div className={styles.footerBottom}>
+        <p>© {new Date().getFullYear()} PatientTrack. All rights reserved.</p>
+      </div>
     </footer>
   );
 };
+
+export default Footer;

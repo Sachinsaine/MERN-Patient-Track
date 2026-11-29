@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { PatientContext } from "../../context/PatientContext";
 import styles from "./patientInfo.module.css";
 import { motion } from "motion/react";
@@ -8,7 +8,8 @@ export const PatientInfo = () => {
   const { patient, loading, setEditPatientOpen, editPatientOpen } =
     useContext(PatientContext);
 
-  console.log(editPatientOpen);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemPerPage = 3;
 
   const handleOpenEditInfo = () => {
     setEditPatientOpen(true);
@@ -50,6 +51,13 @@ export const PatientInfo = () => {
     description: data.description,
     status: data.status,
   }));
+
+  const lastIndex = currentPage * itemPerPage;
+  const firstIndex = lastIndex - itemPerPage;
+
+  const itemsPerPage = diagnosisHistory.slice(firstIndex, lastIndex);
+
+  const totalPages = Math.ceil(diagnosisHistory.length / itemPerPage);
 
   return (
     <motion.div
@@ -116,13 +124,11 @@ export const PatientInfo = () => {
         <section className={styles.card}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Diagnosis History</h2>
-            <span className={styles.count}>
-              {diagnosisHistory.length} Records
-            </span>
+            <span className={styles.count}>{itemsPerPage.length} Records</span>
           </div>
 
           <div className={styles.historyList}>
-            {diagnosisHistory.map((data, index) => (
+            {itemsPerPage.map((data, index) => (
               <div className={styles.historyCard} key={index}>
                 <div className={styles.historyHeader}>
                   <h3>
@@ -180,6 +186,25 @@ export const PatientInfo = () => {
               </div>
             ))}
           </div>
+          <div className={styles.pagination}>
+            <button
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+              disabled={currentPage === 1}
+            >
+              Previous
+            </button>
+
+            <span>
+              Page {currentPage} of {totalPages}
+            </span>
+
+            <button
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+              disabled={currentPage === totalPages}
+            >
+              Next
+            </button>
+          </div>
         </section>
 
         <section className={styles.card}>
@@ -205,6 +230,7 @@ export const PatientInfo = () => {
           </div>
         </section>
       </div>
+
       <EditProfile
         open={editPatientOpen}
         close={handleCloseEditInfo}

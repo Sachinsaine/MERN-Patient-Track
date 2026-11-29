@@ -8,7 +8,6 @@ import { PatientInfo } from "./components/PatientInfo/PatientInfo";
 import { PatientDetails } from "./components/PatientDetails/PatientDetails";
 import { Overview } from "./components/Overview/Overview";
 import { AddPatient } from "./components/Forms/AddPatient";
-import { Footer } from "./components/Footer/Footer";
 import { ToastContainer } from "react-toastify";
 import { Schedule } from "./components/Schedule/Schedule";
 import { AppointmentForm } from "./components/Forms/AppointmentForm";
@@ -18,6 +17,7 @@ import { AuthContextProvider } from "./context/AuthContextProvider";
 import { useAuth } from "./hooks/useAuth";
 import { Registration } from "./components/Registeration/Registeration";
 import { Loader } from "./components/Loader/Loader";
+import Footer from "./components/Footer/Footer";
 
 function AppContent() {
   const { user, loading } = useAuth();

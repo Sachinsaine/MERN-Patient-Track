@@ -128,7 +128,6 @@ app.get("/api/patient/:id", async (req, res) => {
 
 app.post("/api/patient", upload.single("profile_picture"), async (req, res) => {
   try {
-    console.log("========== ADD PATIENT ==========");
     console.log("Received body:", req.body);
     console.log("Received file:", req.file);
 

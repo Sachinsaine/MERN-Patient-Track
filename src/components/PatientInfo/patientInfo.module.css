@@ -241,6 +241,54 @@
 .dblock {
   display: block;
 }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  padding: 0.65rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-teal);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--color-teal);
+  transform: translateY(-2px);
+}
+
+.pagination button:disabled {
+  background: #d1d5db;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    gap: 0.5rem;
+  }
+
+  .pagination button {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}
 @media (max-width: 900px) {
   .vitalsGrid {
     grid-template-columns: repeat(2, 1fr);

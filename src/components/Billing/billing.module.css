@@ -26,7 +26,7 @@
   font-weight: 700;
 }
 .muted {
-  margin-top: 0.35rem;
+  /* margin-top: 0.35rem; */
   color: var(--color-muted);
   font-size: 0.9rem;
 }
@@ -85,14 +85,13 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   background: #fff;
   color: var(--color-navy);
 }
 .label {
-  margin-bottom: 0.25rem;
   color: var(--color-muted);
   font-size: 0.78rem;
 }
@@ -107,6 +106,7 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -120,19 +120,31 @@
   font-size: 0.875rem;
   font-weight: 600;
 }
-.field {
-  box-sizing: border-box;
-  height: 48px;
-  min-width: 14rem;
-  padding: 0 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--color-ink);
-  font-size: 0.875rem;
+.filters label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
 }
-.field:focus {
-  outline: 2px solid var(--color-teal);
+
+.field {
+  height: 40px;
+  width: 155px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+}
+
+.filter select {
+  cursor: pointer;
+}
+
+.field:focus-within {
+  border-color: var(--color-teal-dark);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 .tableWrap {
@@ -182,6 +194,19 @@
 }
 .view:hover {
   background: #c4efe8;
+}
+.group {
+  display: flex;
+  gap: 10px;
+  background: var(--color-gray-200);
+  padding: 0.5rem;
+  max-width: max-content;
+  border-radius: 5px;
+}
+.group button {
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: var(--radius-card);
 }
 
 @media (max-width: 640px) {

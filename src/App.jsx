@@ -18,6 +18,8 @@ import { useAuth } from "./hooks/useAuth";
 import { Registration } from "./components/Registeration/Registeration";
 import { Loader } from "./components/Loader/Loader";
 import Footer from "./components/Footer/Footer";
+import { Billing } from "./components/Billing/Billing";
+import { Payments } from "./components/Payments/Payments";
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -99,6 +101,23 @@ function AppContent() {
           element={
             <ProtectedRoute>
               <AppointmentForm />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/billing"
+          element={
+            <ProtectedRoute>
+              <Billing />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/payments"
+          element={
+            <ProtectedRoute>
+              <Payments />
             </ProtectedRoute>
           }
         />

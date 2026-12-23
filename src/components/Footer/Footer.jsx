@@ -1,17 +1,17 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 import {
   FiHeart,
   FiMail,
   FiPhone,
   FiMapPin,
-  FiLogOut,
   FiHome,
   FiUsers,
   FiCalendar,
+  FiFileText,
+  FiCreditCard,
 } from "react-icons/fi";
 
-import { useAuth } from "../../hooks/useAuth";
 import Logo from "../../assets/Logo.png";
 import styles from "./footer.module.css";
 
@@ -19,27 +19,15 @@ const NAV_ITEMS = [
   { label: "Overview", icon: FiHome, path: "/overview" },
   { label: "Patients", icon: FiUsers, path: "/dashboard" },
   { label: "Schedule", icon: FiCalendar, path: "/schedule" },
+  { label: "Billing", icon: FiFileText, path: "/billing" },
+  { label: "Paymetns", icon: FiCreditCard, path: "/payments" },
 ];
 
 const Footer = () => {
-  const navigate = useNavigate();
-  const { logout } = useAuth();
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      navigate("/login", { replace: true });
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
-  };
-
   return (
     <>
-      {/* Desktop Footer */}
       <footer className={styles.footer}>
         <div className={styles.footerContent}>
-          {/* Brand Section */}
           <div className={styles.brandSection}>
             <Link to="/overview">
               <img
@@ -61,7 +49,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div className={styles.linksSection}>
             <h3>Quick Links</h3>
 
@@ -73,7 +60,6 @@ const Footer = () => {
             ))}
           </div>
 
-          {/* Contact Section */}
           <div className={styles.contactSection}>
             <h3>Contact Us</h3>
 
@@ -94,13 +80,11 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Copyright */}
         <div className={styles.footerBottom}>
           <p>© {new Date().getFullYear()} PatientTrack. All rights reserved.</p>
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation */}
       <nav className={styles.mobileNav} aria-label="Mobile navigation">
         {NAV_ITEMS.map(({ label, icon: Icon, path }) => (
           <NavLink
@@ -113,17 +97,6 @@ const Footer = () => {
             <Icon size={21} />
           </NavLink>
         ))}
-
-        {/* Logout */}
-        <button
-          type="button"
-          onClick={handleLogout}
-          aria-label="Logout"
-          title="Logout"
-          className={styles.logoutIcon}
-        >
-          <FiLogOut size={21} />
-        </button>
       </nav>
     </>
   );

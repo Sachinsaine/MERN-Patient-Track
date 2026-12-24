@@ -56,4 +56,21 @@ const CreateInvoice = async (req, res) => {
   }
 };
 
-module.exports = { CreateInvoice };
+const getInvoices = async (req, res) => {
+  try {
+    const invoices = await Invoice.find()
+      .populate("patient", "name email")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json(invoices);
+  } catch (error) {
+    console.error("GET INVOICES ERROR:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch invoices",
+      error: error.message,
+    });
+  }
+};
+
+module.exports = { CreateInvoice, getInvoices };

@@ -20,6 +20,7 @@ import { Loader } from "./components/Loader/Loader";
 import Footer from "./components/Footer/Footer";
 import { Billing } from "./components/Billing/Billing";
 import { Payments } from "./components/Payments/Payments";
+import { Invoice } from "./components/Invoice/Invoice";
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -118,6 +119,14 @@ function AppContent() {
           element={
             <ProtectedRoute>
               <Payments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/create-invoice"
+          element={
+            <ProtectedRoute>
+              <Invoice />
             </ProtectedRoute>
           }
         />

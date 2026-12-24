@@ -8,6 +8,7 @@ import {
 import { HiOutlineDownload } from "react-icons/hi";
 import { useState } from "react";
 import styles from "./billing.module.css";
+import { Link } from "react-router-dom";
 
 const summary = [
   {
@@ -83,7 +84,7 @@ export const Billing = () => {
 
           <button type="button" className={`bttn ${styles.button}`}>
             <LuPlus size={18} />
-            Create Invoice
+            <Link to="/create-invoice">Create Invoice</Link>
           </button>
         </div>
 

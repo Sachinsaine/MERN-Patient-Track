@@ -40,8 +40,10 @@ app.use(express.json());
 app.use(cookieParser());
 
 const authRoutes = require("./routes/authRoutes");
+const invoiceRoutes = require("./routes/invoiceRoutes");
 
 app.use("/api/auth", authRoutes);
+app.use("/api/invoices", invoiceRoutes);
 
 const uploadDir = path.join(__dirname, "uploads");
 

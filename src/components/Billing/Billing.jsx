@@ -69,17 +69,15 @@ export const Billing = () => {
 
   return (
     <main className={styles.page}>
-      {/* Billing Header and Summary */}
-
       <section className={styles.card}>
         <div className={styles.row}>
           <div>
             <p className={styles.eyebrow}>PATIENT TRACK</p>
 
-            <h1 className={styles.title}>Billing &amp; Payments</h1>
+            <h1 className={styles.title}>Invoices &amp; Reports</h1>
 
             <p className={styles.muted}>
-              Manage patient invoices, payments and billing reports
+              Manage patient invoices and billing reports
             </p>
           </div>
 
@@ -109,8 +107,6 @@ export const Billing = () => {
         </div>
       </section>
 
-      {/* Billing Tabs */}
-
       <section className={styles.card}>
         <div className={styles.groupCard}>
           <div className={styles.group}>
@@ -127,16 +123,6 @@ export const Billing = () => {
             <button
               type="button"
               className={
-                activeTab === "payments" ? styles.activeBtn : styles.nonActive
-              }
-              onClick={() => setActiveTab("payments")}
-            >
-              Payments
-            </button>
-
-            <button
-              type="button"
-              className={
                 activeTab === "reports" ? styles.activeBtn : styles.nonActive
               }
               onClick={() => setActiveTab("reports")}
@@ -145,8 +131,6 @@ export const Billing = () => {
             </button>
           </div>
         </div>
-
-        {/* Invoices Tab */}
 
         {activeTab === "invoices" && (
           <section>
@@ -230,28 +214,6 @@ export const Billing = () => {
             </div>
           </section>
         )}
-
-        {/* Payments Tab */}
-
-        {activeTab === "payments" && (
-          <section className={styles.tabContent}>
-            <h2 className={styles.heading}>Payment Management</h2>
-
-            <p className={styles.muted}>
-              View payment transactions and payment history
-            </p>
-
-            <div className={styles.emptyState}>
-              <LuIndianRupee size={35} />
-
-              <h3>Payment History</h3>
-
-              <p>Your patient payment transactions will appear here.</p>
-            </div>
-          </section>
-        )}
-
-        {/* Reports Tab */}
 
         {activeTab === "reports" && (
           <section className={styles.tabContent}>

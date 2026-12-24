@@ -12,13 +12,13 @@ import styles from "./billing.module.css";
 const summary = [
   {
     label: "Total Revenue",
-    value: "₹125",
+    value: "₹125L",
     icon: LuIndianRupee,
     color: styles.blue,
     title: "From paid invoices",
   },
   {
-    label: "Pending payments",
+    label: "Pending Amount",
     value: "₹2.5L",
     icon: LuClock,
     color: styles.green,

@@ -58,7 +58,7 @@
   min-width: 0;
   padding: 1.25rem;
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  /* box-shadow: var(--shadow-card); */
 }
 
 .blueCard {

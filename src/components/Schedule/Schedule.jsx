@@ -83,11 +83,9 @@ export const Schedule = () => {
               </p>
             </div>
 
-            <Link to="/appointment">
-              <button className={styles.primaryButton} type="button">
-                <FiPlus size={18} />
-                Add Appointment
-              </button>
+            <Link to="/appointment" className={styles.primaryButton}>
+              <FiPlus size={18} />
+              Add Appointment
             </Link>
           </header>
 

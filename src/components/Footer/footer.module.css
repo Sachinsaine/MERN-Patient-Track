@@ -102,7 +102,7 @@
 /* Tablet */
 @media (max-width: 768px) {
   .footer {
-    padding: 2rem 1.5rem 1rem;
+    display: none;
   }
 
   .footerContent {
@@ -123,8 +123,7 @@
 /* Mobile */
 @media (max-width: 480px) {
   .footer {
-    padding: 2rem 1.2rem 1rem;
-    margin-bottom: 90px;
+    display: none;
   }
 
   .footerContent {

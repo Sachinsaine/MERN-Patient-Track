@@ -16,9 +16,9 @@ import Logo from "../../assets/Logo.png";
 import styles from "./footer.module.css";
 
 const NAV_ITEMS = [
-  { label: "Overview", icon: FiHome, path: "/overview" },
   { label: "Patients", icon: FiUsers, path: "/dashboard" },
   { label: "Schedule", icon: FiCalendar, path: "/schedule" },
+  { label: "Overview", icon: FiHome, path: "/overview" },
   { label: "Billing", icon: FiFileText, path: "/billing" },
   { label: "Paymetns", icon: FiCreditCard, path: "/payments" },
 ];

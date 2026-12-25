@@ -1,6 +1,6 @@
 .dashboard {
   display: grid;
-  grid-template-columns: 280px 1fr 320px;
+  grid-template-columns: 280px minmax(0, 1fr) 320px;
   gap: 1.25rem;
   align-items: start;
   background-color: var(--color-background);
@@ -9,10 +9,12 @@
 }
 
 .dashboard > * {
+  min-width: 0;
   height: 100%;
   overflow-y: auto;
 }
 
+/* Tablet */
 @media (max-width: 1024px) {
   .dashboard {
     height: auto;
@@ -26,15 +28,33 @@
   }
 }
 
+/* Mobile */
 @media (max-width: 768px) {
-  .diagnosis,
-  .profile {
-    display: none;
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    overflow: visible;
+    padding-bottom: 4rem;
+  }
+
+  .dashboard > * {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
 
   .patients {
-    display: block;
-    width: 100%;
-    margin-bottom: 4rem;
+    order: 1;
+  }
+
+  .profile {
+    order: 2;
+  }
+
+  .diagnosis {
+    order: 3;
   }
 }

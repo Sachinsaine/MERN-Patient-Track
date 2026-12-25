@@ -2,11 +2,47 @@ import { Link } from "react-router-dom";
 import styles from "./invoice.module.css";
 import { FiCalendar, FiCheck, FiFileText, FiHash } from "react-icons/fi";
 import { MdCurrencyRupee } from "react-icons/md";
+import { usePatients } from "../../hooks/usePatients";
+import { Loader } from "../Loader/Loader";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const invoiceSchema = z.object({
+  patient: z.string().min(1, "Please select a patient"),
+  description: z.string().min(1, "Description is required"),
+  amount: z.coerce
+    .number()
+    .positive("Amount must be greater than zero")
+    .finite("Please enter a valid amount"),
+  dueDate: z.string().min(1, "Due date is required"),
+});
 
 export const Invoice = () => {
+  const { patients, loading } = usePatients();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting, errors },
+    reset,
+  } = useForm({
+    resolver: zodResolver(invoiceSchema),
+    defaultValues: {
+      patient: "",
+      description: "",
+      amount: "",
+      dueDate: "",
+    },
+  });
+
+  const onSubmit = (data) => {
+    console.log(data);
+    reset();
+  };
   return (
     <main className={styles.page}>
-      <form className={styles.formCard}>
+      <form className={styles.formCard} onSubmit={handleSubmit(onSubmit)}>
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
@@ -19,6 +55,8 @@ export const Invoice = () => {
             </div>
           </div>
 
+          {loading && <Loader />}
+
           <div className={styles.formGrid}>
             <div className={styles.formGroup}>
               <label>
@@ -26,12 +64,20 @@ export const Invoice = () => {
               </label>
 
               <div className={styles.inputWithIcon}>
-                <select required defaultValue="">
+                <select {...register("patient")}>
                   <option value="" disabled>
                     Select patient
                   </option>
+                  {patients.map((patient) => {
+                    return (
+                      <option key={patient._id} value={patient._id}>
+                        {patient.name}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
+              {errors.patient && <small>{errors.patient.message}</small>}
             </div>
 
             <div className={styles.formGroup}>
@@ -53,9 +99,12 @@ export const Invoice = () => {
                 <input
                   type="text"
                   placeholder="Enter invoice description"
-                  required
+                  {...register("description")}
                 />
               </div>
+              {errors.description && (
+                <small>{errors.description.message}</small>
+              )}
             </div>
 
             <div className={styles.formGroup}>
@@ -69,9 +118,10 @@ export const Invoice = () => {
                   type="number"
                   min="1"
                   placeholder="Enter invoice amount"
-                  required
+                  {...register("amount")}
                 />
               </div>
+              {errors.amount && <small>{errors.amount.message}</small>}
             </div>
 
             <div className={styles.formGroup}>
@@ -81,8 +131,9 @@ export const Invoice = () => {
 
               <div className={styles.inputWithIcon}>
                 <FiCalendar size={18} />
-                <input type="date" required />
+                <input type="date" {...register("dueDate")} />
               </div>
+              {errors.dueDate && <small>{errors.dueDate.message}</small>}
             </div>
           </div>
         </section>
@@ -92,9 +143,13 @@ export const Invoice = () => {
             Cancel
           </Link>
 
-          <button type="submit" className={styles.submitButton}>
+          <button
+            type="submit"
+            className={styles.submitButton}
+            disabled={isSubmitting || loading}
+          >
             <FiCheck size={18} />
-            Create Invoice
+            {isSubmitting ? "Creating Invoice..." : "Create Invoice"}
           </button>
         </div>
       </form>

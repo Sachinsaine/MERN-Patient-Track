@@ -300,20 +300,43 @@
 
 .view {
   border: none;
-  background: #d7f7ee;
-  color: var(--color-navy);
+  background: var(--color-teal-dark);
+  color: #fff;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   padding: 0.4rem 0.7rem;
-  border-radius: 9999px;
+  border-radius: 50px;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   transition: 0.2s ease;
 }
 
 .view:hover {
   background: var(--color-teal);
   color: #fff;
+}
+
+.viewDetails {
+  border: none;
+  background: #d9f5ef;
+  color: var(--color-teal-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.4rem 0.7rem;
+  border-radius: 50px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.2s ease;
+}
+.viewDetails:hover {
+  color: #fff;
+  background: var(--color-teal-dark);
 }
 
 /* Payments and Reports */

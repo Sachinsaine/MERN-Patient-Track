@@ -9,6 +9,7 @@ import { HiOutlineDownload } from "react-icons/hi";
 import { useEffect, useState } from "react";
 import styles from "./billing.module.css";
 import { Link } from "react-router-dom";
+import { FiPlus } from "react-icons/fi";
 
 const summary = [
   {
@@ -232,16 +233,18 @@ export const Billing = () => {
 
                         <td>
                           <div className={styles.actions}>
+                            <button type="button" className={styles.view}>
+                              <FiPlus /> Record Payment
+                            </button>
+                            <button className={styles.viewDetails}>
+                              View Details
+                            </button>
                             <button
                               type="button"
                               className={styles.download}
                               title="Download invoice"
                             >
                               <HiOutlineDownload size={18} />
-                            </button>
-
-                            <button type="button" className={styles.view}>
-                              View Details
                             </button>
                           </div>
                         </td>

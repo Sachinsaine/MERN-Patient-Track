@@ -4,9 +4,6 @@ const Patient = require("../models/PatientModel");
 
 const CreateInvoice = async (req, res) => {
   try {
-    console.log("Content-Type:", req.headers["content-type"]);
-    console.log("Request Body:", req.body);
-
     const { patient, description, amount, dueDate } = req.body || {};
 
     const missing = Object.entries({

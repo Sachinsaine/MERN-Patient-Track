@@ -6,7 +6,7 @@ import {
   LuClock,
 } from "react-icons/lu";
 import { HiOutlineDownload } from "react-icons/hi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./billing.module.css";
 import { Link } from "react-router-dom";
 
@@ -41,32 +41,40 @@ const summary = [
   },
 ];
 
-const invoices = [
-  {
-    patient: "Jessica",
-    id: "INV-001",
-    amount: "₹500",
-    status: "Paid",
-    badge: "status-cured",
-  },
-  {
-    patient: "Akila",
-    id: "INV-002",
-    amount: "₹1,200",
-    status: "Pending",
-    badge: "status-treated",
-  },
-  {
-    patient: "David",
-    id: "INV-003",
-    amount: "₹800",
-    status: "Overdue",
-    badge: "status-untreated",
-  },
-];
-
 export const Billing = () => {
   const [activeTab, setActiveTab] = useState("invoices");
+  const [invoices, setInvoices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchInvoices = async () => {
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/invoices`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to Invoices");
+        }
+
+        const data = await response.json();
+
+        setInvoices(data);
+      } catch (error) {
+        console.log(error);
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchInvoices();
+  }, []);
 
   return (
     <main className={styles.page}>
@@ -82,10 +90,10 @@ export const Billing = () => {
             </p>
           </div>
 
-          <button type="button" className={`bttn ${styles.button}`}>
+          <Link to="/create-invoice" className={`bttn ${styles.button}`}>
             <LuPlus size={18} />
-            <Link to="/create-invoice">Create Invoice</Link>
-          </button>
+            Create Invoice
+          </Link>
         </div>
 
         <div className={styles.summary}>
@@ -179,37 +187,67 @@ export const Billing = () => {
                 </thead>
 
                 <tbody>
-                  {invoices.map((invoice) => (
-                    <tr key={invoice.id}>
-                      <td className={styles.patient}>{invoice.patient}</td>
-
-                      <td>{invoice.id}</td>
-
-                      <td>{invoice.amount}</td>
-
-                      <td>
-                        <span className={`status-badge ${invoice.badge}`}>
-                          {invoice.status}
-                        </span>
-                      </td>
-
-                      <td>
-                        <div className={styles.actions}>
-                          <button
-                            type="button"
-                            className={styles.download}
-                            title="Download invoice"
-                          >
-                            <HiOutlineDownload size={18} />
-                          </button>
-
-                          <button type="button" className={styles.view}>
-                            View Details
-                          </button>
-                        </div>
-                      </td>
+                  {loading ? (
+                    <tr>
+                      <td colSpan="5">Loading invoices...</td>
                     </tr>
-                  ))}
+                  ) : error ? (
+                    <tr>
+                      <td colSpan="5">{error}</td>
+                    </tr>
+                  ) : invoices.length === 0 ? (
+                    <tr>
+                      <td colSpan="5">No invoices found.</td>
+                    </tr>
+                  ) : (
+                    invoices.map((invoice) => (
+                      <tr key={invoice._id}>
+                        <td className={styles.patient}>
+                          {invoice.patient?.name}
+                        </td>
+
+                        <td>{invoice.invoiceNumber}</td>
+
+                        <td>
+                          {Number(invoice.amount).toLocaleString("en-IN", {
+                            style: "currency",
+                            currency: "INR",
+                            maximumFractionDigits: 0,
+                          })}
+                        </td>
+
+                        <td>
+                          <span
+                            className={`status-badge ${
+                              invoice.status === "Paid"
+                                ? "status-cured"
+                                : invoice.status === "Pending"
+                                  ? "status-treated"
+                                  : "status-untreated"
+                            }`}
+                          >
+                            {invoice.status}
+                          </span>
+                        </td>
+
+                        <td>
+                          <div className={styles.actions}>
+                            <button
+                              type="button"
+                              className={styles.download}
+                              title="Download invoice"
+                            >
+                              <HiOutlineDownload size={18} />
+                            </button>
+
+                            <button type="button" className={styles.view}>
+                              View Details
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

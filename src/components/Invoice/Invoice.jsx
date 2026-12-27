@@ -7,6 +7,7 @@ import { Loader } from "../Loader/Loader";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 
 const invoiceSchema = z.object({
   patient: z.string().min(1, "Please select a patient"),
@@ -20,7 +21,6 @@ const invoiceSchema = z.object({
 
 export const Invoice = () => {
   const { patients, loading } = usePatients();
-
   const {
     register,
     handleSubmit,
@@ -36,10 +36,40 @@ export const Invoice = () => {
     },
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
-    reset();
+  const onSubmit = async (data) => {
+    // console.log("Form data:", data);
+    try {
+      console.log("Submitting invoice data:", data);
+      console.log("JSON payload:", JSON.stringify(data));
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/invoices`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(data),
+        },
+      );
+
+      const result = await response.json();
+
+      console.log("API Response:", result);
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to create invoice");
+      }
+
+      toast.success("Invoice created successfully!");
+
+      reset();
+    } catch (error) {
+      console.error("Invoice creation error:", error);
+      toast.error(error.message);
+    }
   };
+
   return (
     <main className={styles.page}>
       <form className={styles.formCard} onSubmit={handleSubmit(onSubmit)}>
@@ -55,87 +85,89 @@ export const Invoice = () => {
             </div>
           </div>
 
-          {loading && <Loader />}
+          {loading ? (
+            <Loader />
+          ) : (
+            <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label>
+                  Patient Name <span>*</span>
+                </label>
 
-          <div className={styles.formGrid}>
-            <div className={styles.formGroup}>
-              <label>
-                Patient Name <span>*</span>
-              </label>
-
-              <div className={styles.inputWithIcon}>
-                <select {...register("patient")}>
-                  <option value="" disabled>
-                    Select patient
-                  </option>
-                  {patients.map((patient) => {
-                    return (
-                      <option key={patient._id} value={patient._id}>
-                        {patient.name}
-                      </option>
-                    );
-                  })}
-                </select>
+                <div className={styles.inputWithIcon}>
+                  <select {...register("patient")}>
+                    <option value="" disabled>
+                      Select patient
+                    </option>
+                    {patients.map((patient) => {
+                      return (
+                        <option key={patient._id} value={patient._id}>
+                          {patient.name}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+                {errors.patient && <small>{errors.patient.message}</small>}
               </div>
-              {errors.patient && <small>{errors.patient.message}</small>}
-            </div>
 
-            <div className={styles.formGroup}>
-              <label>Invoice Number</label>
+              <div className={styles.formGroup}>
+                <label>Invoice Number</label>
 
-              <div className={styles.inputWithIcon}>
-                <FiHash size={18} />
-                <input type="text" placeholder="Auto-generated" disabled />
+                <div className={styles.inputWithIcon}>
+                  <FiHash size={18} />
+                  <input type="text" placeholder="Auto-generated" disabled />
+                </div>
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>
+                  Description <span>*</span>
+                </label>
+
+                <div className={styles.inputWithIcon}>
+                  <FiFileText size={18} />
+                  <input
+                    type="text"
+                    placeholder="Enter invoice description"
+                    {...register("description")}
+                  />
+                </div>
+                {errors.description && (
+                  <small>{errors.description.message}</small>
+                )}
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>
+                  Amount (₹) <span>*</span>
+                </label>
+
+                <div className={styles.inputWithIcon}>
+                  <MdCurrencyRupee size={18} />
+                  <input
+                    type="number"
+                    min="1"
+                    placeholder="Enter invoice amount"
+                    {...register("amount")}
+                  />
+                </div>
+                {errors.amount && <small>{errors.amount.message}</small>}
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>
+                  Due Date <span>*</span>
+                </label>
+
+                <div className={styles.inputWithIcon}>
+                  <FiCalendar size={18} />
+                  <input type="date" {...register("dueDate")} />
+                </div>
+                {errors.dueDate && <small>{errors.dueDate.message}</small>}
               </div>
             </div>
-
-            <div className={styles.formGroup}>
-              <label>
-                Description <span>*</span>
-              </label>
-
-              <div className={styles.inputWithIcon}>
-                <FiFileText size={18} />
-                <input
-                  type="text"
-                  placeholder="Enter invoice description"
-                  {...register("description")}
-                />
-              </div>
-              {errors.description && (
-                <small>{errors.description.message}</small>
-              )}
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>
-                Amount (₹) <span>*</span>
-              </label>
-
-              <div className={styles.inputWithIcon}>
-                <MdCurrencyRupee size={18} />
-                <input
-                  type="number"
-                  min="1"
-                  placeholder="Enter invoice amount"
-                  {...register("amount")}
-                />
-              </div>
-              {errors.amount && <small>{errors.amount.message}</small>}
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>
-                Due Date <span>*</span>
-              </label>
-
-              <div className={styles.inputWithIcon}>
-                <FiCalendar size={18} />
-                <input type="date" {...register("dueDate")} />
-              </div>
-              {errors.dueDate && <small>{errors.dueDate.message}</small>}
-            </div>
-          </div>
+          )}
         </section>
 
         <div className={styles.formFooter}>

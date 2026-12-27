@@ -4,20 +4,36 @@ const Patient = require("../models/PatientModel");
 
 const CreateInvoice = async (req, res) => {
   try {
-    const { invoiceNumber, patient, description, amount, dueDate } = req.body;
+    console.log("Content-Type:", req.headers["content-type"]);
+    console.log("Request Body:", req.body);
 
-    if (!invoiceNumber || !patient || !description || !amount || !dueDate) {
+    const { patient, description, amount, dueDate } = req.body || {};
+
+    const missing = Object.entries({
+      patient,
+      description,
+      amount,
+      dueDate,
+    })
+      .filter(
+        ([, value]) => value === undefined || value === null || value === "",
+      )
+      .map(([key]) => key);
+
+    if (missing.length > 0) {
       return res.status(400).json({
-        message: "Please provide all required fields",
+        message: `Missing fields: ${missing.join(", ")}`,
       });
     }
 
+    // Validate amount
     if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) {
       return res.status(400).json({
         message: "Please provide a valid invoice amount",
       });
     }
 
+    // Check patient
     const patientExist = await Patient.findById(patient);
 
     if (!patientExist) {
@@ -26,16 +42,18 @@ const CreateInvoice = async (req, res) => {
       });
     }
 
-    const invoiceExist = await Invoice.findOne({
-      invoiceNumber,
-    });
+    // Generate invoice number
+    const lastInvoice = await Invoice.findOne().sort({ createdAt: -1 });
 
-    if (invoiceExist) {
-      return res.status(400).json({
-        message: "Invoice number already exists!",
-      });
+    let nextNumber = 1;
+
+    if (lastInvoice) {
+      nextNumber = Number(lastInvoice.invoiceNumber.split("-")[1]) + 1;
     }
 
+    const invoiceNumber = `INV-${String(nextNumber).padStart(3, "0")}`;
+
+    // Create invoice
     const create = await Invoice.create({
       invoiceNumber,
       patient,
@@ -44,13 +62,15 @@ const CreateInvoice = async (req, res) => {
       dueDate,
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Invoice created successfully",
       invoice: create,
     });
   } catch (error) {
-    res.status(500).json({
-      message: "create invoince failed:",
+    console.error("CREATE INVOICE ERROR:", error);
+
+    return res.status(500).json({
+      message: "Invoice creation failed",
       error: error.message,
     });
   }

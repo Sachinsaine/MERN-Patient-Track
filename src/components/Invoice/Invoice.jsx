@@ -37,7 +37,6 @@ export const Invoice = () => {
   });
 
   const onSubmit = async (data) => {
-    // console.log("Form data:", data);
     try {
       console.log("Submitting invoice data:", data);
       console.log("JSON payload:", JSON.stringify(data));

@@ -2,7 +2,7 @@
 const Invoice = require("../models/Invoices");
 const Payment = require("../models/Payment");
 
-const makePayment = async (req, res) => {
+const makePayments = async (req, res) => {
   try {
     const { invoice, amount, paymentMethod } = req.body;
 
@@ -71,4 +71,37 @@ const makePayment = async (req, res) => {
   }
 };
 
-module.exports = { makePayment };
+const getPayments = async (req, res) => {
+  try {
+    const { invoiceId } = req.params;
+
+    if (!invoiceId) {
+      return res.status(400).json({
+        message: "Invoice Id is required!",
+      });
+    }
+
+    const invoiceData = await Invoice.findById(invoiceId);
+
+    if (!invoiceData) {
+      return res.status(404).json({
+        message: "Invoice is not found!",
+      });
+    }
+
+    const payments = await Payment.find({ invoice: invoiceId });
+
+    return res.status(200).json({
+      message: "Payments fetched successfully!",
+      invoice: invoiceData,
+      payments,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
+module.exports = { makePayments, getPayments };

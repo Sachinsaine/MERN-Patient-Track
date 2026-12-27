@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import styles from "./billing.module.css";
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
+import { DialogPaymentRecord } from "./DialogPaymentRecord";
 
 const summary = [
   {
@@ -47,6 +48,13 @@ export const Billing = () => {
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
+  const [selectedInvoice, setSelectedInvoice] = useState(null);
+
+  const handleOpenDialog = (invoice) => {
+    setOpen(true);
+    setSelectedInvoice(invoice);
+  };
 
   useEffect(() => {
     const fetchInvoices = async () => {
@@ -233,7 +241,11 @@ export const Billing = () => {
 
                         <td>
                           <div className={styles.actions}>
-                            <button type="button" className={styles.view}>
+                            <button
+                              type="button"
+                              className={styles.view}
+                              onClick={() => handleOpenDialog(invoice)}
+                            >
                               <FiPlus /> Record Payment
                             </button>
                             <button className={styles.viewDetails}>
@@ -277,6 +289,11 @@ export const Billing = () => {
           </section>
         )}
       </section>
+      <DialogPaymentRecord
+        open={open}
+        setOpen={setOpen}
+        selectedInvoice={selectedInvoice}
+      />
     </main>
   );
 };

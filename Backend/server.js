@@ -18,23 +18,23 @@ const app = express();
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// For Deployment
-const FRONTEND_URL = "https://mern-patient-track-axkc.vercel.app";
+// For Production Deployment
+// const FRONTEND_URL = "https://mern-patient-track-axkc.vercel.app";
 
-app.use(
-  cors({
-    origin: ["http://localhost:5173", FRONTEND_URL],
-    credentials: true,
-  }),
-);
-
-// For Local Development
 // app.use(
 //   cors({
-//     origin: "http://localhost:5173",
+//     origin: ["http://localhost:5173", FRONTEND_URL],
 //     credentials: true,
 //   }),
 // );
+
+// For Local Development
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 app.use(cookieParser());

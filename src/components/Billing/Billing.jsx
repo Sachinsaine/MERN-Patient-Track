@@ -8,9 +8,11 @@ import {
 import { HiOutlineDownload } from "react-icons/hi";
 import { useEffect, useState } from "react";
 import styles from "./billing.module.css";
+import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
 import { DialogPaymentRecord } from "./DialogPaymentRecord";
+import { Loader } from "../Loader/Loader";
 
 const summary = [
   {
@@ -50,6 +52,20 @@ export const Billing = () => {
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
   const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [input, setInput] = useState("");
+  const [dropdown, setDropdown] = useState("All Status");
+
+  const filterInvoices = invoices.filter((invoice) => {
+    const filterByName = invoice.patient.name
+      .toLowerCase()
+      .includes(input.toLowerCase());
+
+    const filterByDropdown =
+      dropdown === "All Status" || invoice.status === dropdown;
+
+    return filterByName && filterByDropdown;
+  });
+  console.log(filterInvoices);
 
   const handleOpenDialog = (invoice) => {
     setOpen(true);
@@ -86,214 +102,226 @@ export const Billing = () => {
   }, []);
 
   return (
-    <main className={styles.page}>
-      <section className={styles.card}>
-        <div className={styles.row}>
-          <div>
-            <p className={styles.eyebrow}>PATIENT TRACK</p>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <main className={styles.page}>
+        <section className={styles.card}>
+          <div className={styles.row}>
+            <div>
+              <p className={styles.eyebrow}>PATIENT TRACK</p>
 
-            <h1 className={styles.title}>Invoices &amp; Reports</h1>
+              <h1 className={styles.title}>Invoices &amp; Reports</h1>
 
-            <p className={styles.muted}>
-              Manage patient invoices and billing reports
-            </p>
+              <p className={styles.muted}>
+                Manage patient invoices and billing reports
+              </p>
+            </div>
+
+            <Link to="/create-invoice" className={`bttn ${styles.button}`}>
+              <LuPlus size={18} />
+              Create Invoice
+            </Link>
           </div>
 
-          <Link to="/create-invoice" className={`bttn ${styles.button}`}>
-            <LuPlus size={18} />
-            Create Invoice
-          </Link>
-        </div>
+          <div className={styles.summary}>
+            {summary.map(({ label, value, icon: Icon, color, title }) => (
+              <div key={label} className={`${styles.tile} ${color}`}>
+                <div className={styles.tileTop}>
+                  <span className={styles.icon}>
+                    <Icon size={21} />
+                  </span>
 
-        <div className={styles.summary}>
-          {summary.map(({ label, value, icon: Icon, color, title }) => (
-            <div key={label} className={`${styles.tile} ${color}`}>
-              <div className={styles.tileTop}>
-                <span className={styles.icon}>
-                  <Icon size={21} />
-                </span>
+                  <div>
+                    <p className={styles.label}>{label}</p>
+                    <p className={styles.value}>{value}</p>
+                  </div>
+                </div>
 
+                <p className={styles.note}>{title}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.card}>
+          <div className={styles.groupCard}>
+            <div className={styles.group}>
+              <button
+                type="button"
+                className={
+                  activeTab === "invoices" ? styles.activeBtn : styles.nonActive
+                }
+                onClick={() => setActiveTab("invoices")}
+              >
+                Invoices
+              </button>
+
+              <button
+                type="button"
+                className={
+                  activeTab === "reports" ? styles.activeBtn : styles.nonActive
+                }
+                onClick={() => setActiveTab("reports")}
+              >
+                Reports
+              </button>
+            </div>
+          </div>
+
+          {activeTab === "invoices" && (
+            <section>
+              <div className={styles.tabHeader}>
                 <div>
-                  <p className={styles.label}>{label}</p>
-                  <p className={styles.value}>{value}</p>
+                  <h2 className={styles.heading}>Invoice Management</h2>
+
+                  <p className={styles.muted}>
+                    View and manage all patient invoices
+                  </p>
+                </div>
+
+                <div className={styles.filters}>
+                  <label className={styles.filter}>
+                    Search Invoice
+                    <input
+                      type="search"
+                      placeholder="Patient or invoice ID"
+                      className={styles.field}
+                      onChange={(e) => setInput(e.target.value)}
+                    />
+                  </label>
+
+                  <label className={styles.filter}>
+                    Payment Status
+                    <select
+                      className={styles.field}
+                      defaultValue="All Status"
+                      onChange={(e) => setDropdown(e.target.value)}
+                    >
+                      <option value="All Status">All Status</option>
+                      <option value="Paid">Paid</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Overdue">Overdue</option>
+                    </select>
+                  </label>
                 </div>
               </div>
 
-              <p className={styles.note}>{title}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th>Patient</th>
+                      <th>Invoice ID</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
 
-      <section className={styles.card}>
-        <div className={styles.groupCard}>
-          <div className={styles.group}>
-            <button
-              type="button"
-              className={
-                activeTab === "invoices" ? styles.activeBtn : styles.nonActive
-              }
-              onClick={() => setActiveTab("invoices")}
-            >
-              Invoices
-            </button>
+                  <tbody>
+                    {loading ? (
+                      <tr>
+                        {/* <td colSpan="5">Loading invoices...</td> */}
+                        <Loader />
+                      </tr>
+                    ) : error ? (
+                      <tr>
+                        <td colSpan="5">{error}</td>
+                      </tr>
+                    ) : invoices.length === 0 ? (
+                      <tr>
+                        <td colSpan="5">No invoices found.</td>
+                      </tr>
+                    ) : (
+                      filterInvoices.map((invoice) => (
+                        <tr key={invoice._id}>
+                          <td className={styles.patient}>
+                            {invoice.patient?.name}
+                          </td>
 
-            <button
-              type="button"
-              className={
-                activeTab === "reports" ? styles.activeBtn : styles.nonActive
-              }
-              onClick={() => setActiveTab("reports")}
-            >
-              Reports
-            </button>
-          </div>
-        </div>
+                          <td>{invoice.invoiceNumber}</td>
 
-        {activeTab === "invoices" && (
-          <section>
-            <div className={styles.tabHeader}>
-              <div>
-                <h2 className={styles.heading}>Invoice Management</h2>
+                          <td>
+                            {Number(invoice.amount).toLocaleString("en-IN", {
+                              style: "currency",
+                              currency: "INR",
+                              maximumFractionDigits: 0,
+                            })}
+                          </td>
 
-                <p className={styles.muted}>
-                  View and manage all patient invoices
+                          <td>
+                            <span
+                              className={`status-badge ${
+                                invoice.status === "Paid"
+                                  ? "status-cured"
+                                  : invoice.status === "Pending"
+                                    ? "status-treated"
+                                    : "status-untreated"
+                              }`}
+                            >
+                              {invoice.status}
+                            </span>
+                          </td>
+
+                          <td>
+                            <div className={styles.actions}>
+                              <button
+                                type="button"
+                                className={styles.view}
+                                onClick={() => handleOpenDialog(invoice)}
+                              >
+                                <FiPlus /> Record Payment
+                              </button>
+                              <button className={styles.viewDetails}>
+                                View Details
+                              </button>
+                              <button
+                                type="button"
+                                className={styles.download}
+                                title="Download invoice"
+                              >
+                                <HiOutlineDownload size={18} />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {activeTab === "reports" && (
+            <section className={styles.tabContent}>
+              <h2 className={styles.heading}>Billing Reports</h2>
+
+              <p className={styles.muted}>
+                View revenue, pending payments and billing analytics.
+              </p>
+
+              <div className={styles.emptyState}>
+                <LuFileText size={35} />
+
+                <h3>Billing Analytics</h3>
+
+                <p>
+                  Your billing reports and revenue analytics will appear here.
                 </p>
               </div>
-
-              <div className={styles.filters}>
-                <label className={styles.filter}>
-                  Search Invoice
-                  <input
-                    type="search"
-                    placeholder="Patient or invoice ID"
-                    className={styles.field}
-                  />
-                </label>
-
-                <label className={styles.filter}>
-                  Payment Status
-                  <select className={styles.field} defaultValue="All Status">
-                    <option>All Status</option>
-                    <option>Paid</option>
-                    <option>Pending</option>
-                    <option>Overdue</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <div className={styles.tableWrap}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Patient</th>
-                    <th>Invoice ID</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {loading ? (
-                    <tr>
-                      <td colSpan="5">Loading invoices...</td>
-                    </tr>
-                  ) : error ? (
-                    <tr>
-                      <td colSpan="5">{error}</td>
-                    </tr>
-                  ) : invoices.length === 0 ? (
-                    <tr>
-                      <td colSpan="5">No invoices found.</td>
-                    </tr>
-                  ) : (
-                    invoices.map((invoice) => (
-                      <tr key={invoice._id}>
-                        <td className={styles.patient}>
-                          {invoice.patient?.name}
-                        </td>
-
-                        <td>{invoice.invoiceNumber}</td>
-
-                        <td>
-                          {Number(invoice.amount).toLocaleString("en-IN", {
-                            style: "currency",
-                            currency: "INR",
-                            maximumFractionDigits: 0,
-                          })}
-                        </td>
-
-                        <td>
-                          <span
-                            className={`status-badge ${
-                              invoice.status === "Paid"
-                                ? "status-cured"
-                                : invoice.status === "Pending"
-                                  ? "status-treated"
-                                  : "status-untreated"
-                            }`}
-                          >
-                            {invoice.status}
-                          </span>
-                        </td>
-
-                        <td>
-                          <div className={styles.actions}>
-                            <button
-                              type="button"
-                              className={styles.view}
-                              onClick={() => handleOpenDialog(invoice)}
-                            >
-                              <FiPlus /> Record Payment
-                            </button>
-                            <button className={styles.viewDetails}>
-                              View Details
-                            </button>
-                            <button
-                              type="button"
-                              className={styles.download}
-                              title="Download invoice"
-                            >
-                              <HiOutlineDownload size={18} />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
-
-        {activeTab === "reports" && (
-          <section className={styles.tabContent}>
-            <h2 className={styles.heading}>Billing Reports</h2>
-
-            <p className={styles.muted}>
-              View revenue, pending payments and billing analytics.
-            </p>
-
-            <div className={styles.emptyState}>
-              <LuFileText size={35} />
-
-              <h3>Billing Analytics</h3>
-
-              <p>
-                Your billing reports and revenue analytics will appear here.
-              </p>
-            </div>
-          </section>
-        )}
-      </section>
-      <DialogPaymentRecord
-        open={open}
-        setOpen={setOpen}
-        selectedInvoice={selectedInvoice}
-      />
-    </main>
+            </section>
+          )}
+        </section>
+        <DialogPaymentRecord
+          open={open}
+          setOpen={setOpen}
+          selectedInvoice={selectedInvoice}
+        />
+      </main>
+    </motion.div>
   );
 };

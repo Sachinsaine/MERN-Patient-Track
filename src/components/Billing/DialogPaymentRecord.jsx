@@ -23,10 +23,10 @@ export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
   return (
     <>
       <Dialog open={open} onClose={dialogClose}>
-        <DialogTitle>Record Payment</DialogTitle>
+        <DialogTitle style={{ fontWeight: "bold" }}>Record Payment</DialogTitle>
         <DialogContent>
           <main className={styles.page}>
-            <form className={styles.formCard}>
+            <form>
               <section className={styles.section}>
                 <div className={styles.sectionHeader}>
                   <div className={styles.sectionIcon}>

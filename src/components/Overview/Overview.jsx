@@ -50,11 +50,12 @@ export const Overview = () => {
       link: "/schedule",
     },
     {
-      title: "Pending Reports",
+      title: "Billing & Reports",
       value: "7",
       change: "2 urgent",
       icon: FiClipboard,
       iconClass: styles.pinkIcon,
+      link: "/billing",
     },
     {
       title: "Revenue",
@@ -62,6 +63,7 @@ export const Overview = () => {
       change: "+12% this month",
       icon: FiCreditCard,
       iconClass: styles.purpleIcon,
+      link: "/payments",
     },
   ];
 

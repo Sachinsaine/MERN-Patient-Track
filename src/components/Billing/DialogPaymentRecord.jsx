@@ -1,9 +1,4 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogActions,
-} from "@mui/material";
+import { Dialog, DialogContent, DialogTitle } from "@mui/material";
 import { FiCalendar, FiCheck, FiFileText, FiHash } from "react-icons/fi";
 import { MdCurrencyRupee } from "react-icons/md";
 import { CiStickyNote } from "react-icons/ci";
@@ -11,14 +6,71 @@ import { GoPerson } from "react-icons/go";
 import styles from "./billing.module.css";
 import { Loader } from "../Loader/Loader";
 import { PatientContext } from "../../context/PatientContext";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const paymentSchema = (remainingBalance) =>
+  z.object({
+    amount: z.coerce
+      .number()
+      .positive("Amount must be greater than zero")
+      .finite("Please enter a valid amount")
+      .max(
+        remainingBalance,
+        "Payment amount cannot exceed the remaining balance",
+      ),
+
+    paymentMethod: z.string().trim().min(1, "Payment method is required"),
+
+    paymentDate: z.string().trim().min(1, "Payment date is required"),
+
+    note: z.string().trim(),
+  });
 
 export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
   const { loading } = useContext(PatientContext);
+
+  const remainingBalance = selectedInvoice
+    ? selectedInvoice.amount - selectedInvoice.amountPaid
+    : 0;
+
   const dialogClose = () => {
     setOpen(false);
   };
-  console.log(selectedInvoice);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting, errors },
+  } = useForm({
+    resolver: zodResolver(paymentSchema(remainingBalance)),
+    defaultValues: {
+      amount: "",
+      paymentMethod: "",
+      paymentDate: "",
+      note: "",
+    },
+  });
+
+  const onSubmit = (data) => {
+    console.log(data);
+
+    dialogClose();
+  };
+
+  useEffect(() => {
+    if (open) {
+      reset({
+        amount: "",
+        paymentMethod: "",
+        paymentDate: "",
+        note: "",
+      });
+    }
+  }, [open, selectedInvoice, reset]);
 
   return (
     <>
@@ -26,7 +78,7 @@ export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
         <DialogTitle style={{ fontWeight: "bold" }}>Record Payment</DialogTitle>
         <DialogContent>
           <main className={styles.page}>
-            <form>
+            <form onSubmit={handleSubmit(onSubmit)}>
               <section className={styles.section}>
                 <div className={styles.sectionHeader}>
                   <div className={styles.sectionIcon}>
@@ -131,8 +183,13 @@ export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
 
                       <div className={styles.inputWithIcon}>
                         <MdCurrencyRupee size={18} />
-                        <input type="number" placeholder="Payment Amount" />
+                        <input
+                          type="number"
+                          placeholder="Payment Amount"
+                          {...register("amount")}
+                        />
                       </div>
+                      {errors.amount && <small>{errors.amount.message}</small>}
                     </div>
 
                     <div className={styles.formGroup}>
@@ -141,12 +198,17 @@ export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
                       </label>
 
                       <div className={styles.inputWithIcon}>
-                        <select name="" id="">
-                          <option value="Select peyment method">
-                            Select peyment method
-                          </option>
+                        <select name="" id="" {...register("paymentMethod")}>
+                          <option value="">Select peyment method</option>
+                          <option value="Cash">Cash</option>
+                          <option value="UPI">UPI</option>
+                          <option value="Card">Card</option>
+                          <option value="Bank Transfer">Bank Transfer</option>
                         </select>
                       </div>
+                      {errors.paymentMethod && (
+                        <small>{errors.paymentMethod.message}</small>
+                      )}
                     </div>
                     <div className={styles.formGroup}>
                       <label>
@@ -155,39 +217,49 @@ export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
 
                       <div className={styles.inputWithIcon}>
                         <FiCalendar size={18} />
-                        <input type="date" />
+                        <input type="date" {...register("paymentDate")} />
                       </div>
+                      {errors.paymentDate && (
+                        <small>{errors.paymentDate.message}</small>
+                      )}
                     </div>
 
                     <div className={styles.formGroup}>
                       <label>Note</label>
                       <div className={styles.inputWithIcon}>
                         <CiStickyNote size={18} />
-                        <input type="text" placeholder="Note..." />
+                        <input
+                          type="text"
+                          placeholder="Note..."
+                          {...register("note")}
+                        />
                       </div>
+                      {errors.note && <small>{errors.note.message}</small>}
                     </div>
                   </div>
                 )}
               </section>
+              <div className={styles.formFooter}>
+                <button
+                  type="button"
+                  className={styles.cancelButton}
+                  onClick={dialogClose}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className={styles.submitButton}
+                  disabled={isSubmitting}
+                >
+                  <FiCheck size={18} />
+                  {isSubmitting ? "Submitting..." : "Submit Payment"}
+                </button>
+              </div>
             </form>
           </main>
         </DialogContent>
-        <DialogActions>
-          <div className={styles.formFooter}>
-            <button
-              type="button"
-              className={styles.cancelButton}
-              onClick={dialogClose}
-            >
-              Cancel
-            </button>
-
-            <button type="submit" className={styles.submitButton}>
-              <FiCheck size={18} />
-              Submit Payment
-            </button>
-          </div>
-        </DialogActions>
       </Dialog>
     </>
   );

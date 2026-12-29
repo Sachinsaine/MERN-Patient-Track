@@ -72,6 +72,26 @@ export const Billing = () => {
     setSelectedInvoice(invoice);
   };
 
+  const handlePaymentSuccess = (updatedInvoice) => {
+    setInvoices((prev) =>
+      prev.map((invoice) =>
+        invoice._id === updatedInvoice._id
+          ? {
+              ...invoice,
+              amountPaid: updatedInvoice.amountPaid,
+              status: updatedInvoice.status,
+            }
+          : invoice,
+      ),
+    );
+
+    setSelectedInvoice((prev) => ({
+      ...prev,
+      amountPaid: updatedInvoice.amountPaid,
+      status: updatedInvoice.status,
+    }));
+  };
+
   useEffect(() => {
     const fetchInvoices = async () => {
       try {
@@ -320,6 +340,7 @@ export const Billing = () => {
           open={open}
           setOpen={setOpen}
           selectedInvoice={selectedInvoice}
+          onPaymentSuccess={handlePaymentSuccess}
         />
       </main>
     </motion.div>

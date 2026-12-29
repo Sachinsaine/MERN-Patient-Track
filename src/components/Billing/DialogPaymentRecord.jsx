@@ -10,6 +10,7 @@ import { useContext, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 
 const paymentSchema = (remainingBalance) =>
   z.object({
@@ -29,7 +30,12 @@ const paymentSchema = (remainingBalance) =>
     note: z.string().trim(),
   });
 
-export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
+export const DialogPaymentRecord = ({
+  open,
+  setOpen,
+  selectedInvoice,
+  onPaymentSuccess,
+}) => {
   const { loading } = useContext(PatientContext);
 
   const remainingBalance = selectedInvoice
@@ -55,8 +61,45 @@ export const DialogPaymentRecord = ({ open, setOpen, selectedInvoice }) => {
     },
   });
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     console.log(data);
+
+    try {
+      if (!selectedInvoice?._id) {
+        throw new Error("Please select a valid invoice");
+      }
+
+      const payload = {
+        ...data,
+        invoice: selectedInvoice._id,
+      };
+
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/payments`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to make payment");
+      }
+      onPaymentSuccess(result.invoice);
+
+      toast.success("Payment Record added successfully");
+      reset();
+      dialogClose();
+    } catch (error) {
+      console.log("Payment Error:", error.message);
+      toast.error(error.message || "Payment Error");
+    }
 
     dialogClose();
   };

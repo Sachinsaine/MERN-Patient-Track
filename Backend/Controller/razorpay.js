@@ -13,6 +13,26 @@ const createPaymentLink = async (req, res) => {
         message: "Invoice Id not found!",
       });
     }
+
+    if (invoice.status === "Paid") {
+      return res.status(400).json({
+        message: "This invoice is already paid!",
+      });
+    }
+
+    if (invoice.status === "Cancelled") {
+      return res.status(400).json({
+        message: "This invoice is cancelled!",
+      });
+    }
+
+    const remainingAmount = invoice.amount - invoice.amountPaid;
+
+    if (remainingAmount <= 0) {
+      return res.status(400).json({
+        message: "Remaining amount should be greater than 0",
+      });
+    }
   } catch (error) {
     console.log(error);
   }

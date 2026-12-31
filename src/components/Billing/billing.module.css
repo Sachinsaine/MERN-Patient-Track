@@ -1,4 +1,3 @@
-/* Main Page */
 
 .page {
   display: flex;
@@ -43,7 +42,6 @@
   white-space: nowrap;
 }
 
-/* Cards */
 
 .card {
   width: 100%;
@@ -55,7 +53,6 @@
   box-shadow: var(--shadow-card);
 }
 
-/* Summary */
 
 .summary {
   display: grid;
@@ -125,7 +122,6 @@
   font-weight: 700;
 }
 
-/* Tabs */
 
 .groupCard {
   display: flex;
@@ -174,7 +170,6 @@
   color: #1e293b;
 }
 
-/* Tab Header */
 
 .tabHeader {
   display: flex;
@@ -190,7 +185,6 @@
   font-weight: 700;
 }
 
-/* Filters */
 
 .filters {
   display: flex;
@@ -229,7 +223,6 @@
   cursor: pointer;
 }
 
-/* Invoice Table */
 
 .tableWrap {
   width: 100%;
@@ -246,7 +239,6 @@
   text-align: left;
 }
 
-/* Equal column widths */
 
 .table th:nth-child(1),
 .table td:nth-child(1),
@@ -292,7 +284,6 @@
   color: var(--color-navy);
 }
 
-/* Actions */
 
 .actions {
   display: flex;
@@ -357,7 +348,6 @@
   background: var(--color-teal-dark);
 }
 
-/* Payments and Reports */
 
 .tabContent {
   min-height: 250px;
@@ -435,9 +425,6 @@
   font-size: 14px;
 }
 
-/* =========================
-   FORM CARD
-========================= */
 
 .formCard {
   width: 100%;
@@ -454,9 +441,6 @@
   overflow: hidden;
 }
 
-/* =========================
-   SECTION
-========================= */
 
 .section {
   /* padding: 25px 30px;
@@ -507,9 +491,6 @@
   font-size: 13px;
 }
 
-/* =========================
-   FORM GRID
-========================= */
 
 .formGrid {
   display: grid;
@@ -538,10 +519,6 @@
 
   color: #ef4444;
 }
-
-/* =========================
-   INPUTS
-========================= */
 
 .formGroup input,
 .formGroup select {
@@ -586,9 +563,6 @@
   cursor: pointer;
 }
 
-/* =========================
-   INPUT ICON
-========================= */
 
 .inputWithIcon {
   position: relative;
@@ -627,9 +601,6 @@
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08) !important;
 }
 
-/* =========================
-   FOOTER
-========================= */
 
 .formFooter {
   display: flex;
@@ -644,9 +615,6 @@
   background: #fbfcfd;
 }
 
-/* =========================
-   CANCEL BUTTON
-========================= */
 
 .cancelButton {
   height: 44px;
@@ -677,10 +645,6 @@
 .cancelButton:hover {
   background: #f5f6f8;
 }
-
-/* =========================
-   SUBMIT BUTTON
-========================= */
 
 .submitButton {
   height: 44px;
@@ -729,9 +693,6 @@
   cursor: not-allowed;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
 
 @media (max-width: 768px) {
   .page {
@@ -770,7 +731,6 @@
   }
 }
 
-/* Tablet */
 
 @media (max-width: 1024px) {
   .summary {
@@ -782,7 +742,6 @@
   }
 }
 
-/* Mobile */
 
 @media (max-width: 640px) {
   .page {
@@ -900,7 +859,6 @@
   }
 }
 
-/* Extra Small Mobile */
 
 @media (max-width: 360px) {
   .card {

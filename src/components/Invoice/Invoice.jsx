@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./invoice.module.css";
 import { FiCalendar, FiCheck, FiFileText, FiHash } from "react-icons/fi";
+import { motion } from "motion/react";
 import { MdCurrencyRupee } from "react-icons/md";
 import { usePatients } from "../../hooks/usePatients";
 import { Loader } from "../Loader/Loader";
@@ -70,120 +71,126 @@ export const Invoice = () => {
   };
 
   return (
-    <main className={styles.page}>
-      <form className={styles.formCard} onSubmit={handleSubmit(onSubmit)}>
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionIcon}>
-              <FiFileText size={20} />
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <main className={styles.page}>
+        <form className={styles.formCard} onSubmit={handleSubmit(onSubmit)}>
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>
+                <FiFileText size={20} />
+              </div>
+
+              <div>
+                <h2>Invoice Information</h2>
+                <p>Enter patient and billing details to create an invoice.</p>
+              </div>
             </div>
 
-            <div>
-              <h2>Invoice Information</h2>
-              <p>Enter patient and billing details to create an invoice.</p>
-            </div>
+            {loading ? (
+              <Loader />
+            ) : (
+              <div className={styles.formGrid}>
+                <div className={styles.formGroup}>
+                  <label>
+                    Patient Name <span>*</span>
+                  </label>
+
+                  <div className={styles.inputWithIcon}>
+                    <select {...register("patient")}>
+                      <option value="" disabled>
+                        Select patient
+                      </option>
+                      {patients.map((patient) => {
+                        return (
+                          <option key={patient._id} value={patient._id}>
+                            {patient.name}
+                          </option>
+                        );
+                      })}
+                    </select>
+                  </div>
+                  {errors.patient && <small>{errors.patient.message}</small>}
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Invoice Number</label>
+
+                  <div className={styles.inputWithIcon}>
+                    <FiHash size={18} />
+                    <input type="text" placeholder="Auto-generated" disabled />
+                  </div>
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>
+                    Description <span>*</span>
+                  </label>
+
+                  <div className={styles.inputWithIcon}>
+                    <FiFileText size={18} />
+                    <input
+                      type="text"
+                      placeholder="Enter invoice description"
+                      {...register("description")}
+                    />
+                  </div>
+                  {errors.description && (
+                    <small>{errors.description.message}</small>
+                  )}
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>
+                    Amount (₹) <span>*</span>
+                  </label>
+
+                  <div className={styles.inputWithIcon}>
+                    <MdCurrencyRupee size={18} />
+                    <input
+                      type="number"
+                      min="1"
+                      placeholder="Enter invoice amount"
+                      {...register("amount")}
+                    />
+                  </div>
+                  {errors.amount && <small>{errors.amount.message}</small>}
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>
+                    Due Date <span>*</span>
+                  </label>
+
+                  <div className={styles.inputWithIcon}>
+                    <FiCalendar size={18} />
+                    <input type="date" {...register("dueDate")} />
+                  </div>
+                  {errors.dueDate && <small>{errors.dueDate.message}</small>}
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div className={styles.formFooter}>
+            <Link to="/billing" className={styles.cancelButton}>
+              Cancel
+            </Link>
+
+            <button
+              type="submit"
+              className={styles.submitButton}
+              disabled={isSubmitting || loading}
+            >
+              <FiCheck size={18} />
+              {isSubmitting ? "Creating Invoice..." : "Create Invoice"}
+            </button>
           </div>
-
-          {loading ? (
-            <Loader />
-          ) : (
-            <div className={styles.formGrid}>
-              <div className={styles.formGroup}>
-                <label>
-                  Patient Name <span>*</span>
-                </label>
-
-                <div className={styles.inputWithIcon}>
-                  <select {...register("patient")}>
-                    <option value="" disabled>
-                      Select patient
-                    </option>
-                    {patients.map((patient) => {
-                      return (
-                        <option key={patient._id} value={patient._id}>
-                          {patient.name}
-                        </option>
-                      );
-                    })}
-                  </select>
-                </div>
-                {errors.patient && <small>{errors.patient.message}</small>}
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Invoice Number</label>
-
-                <div className={styles.inputWithIcon}>
-                  <FiHash size={18} />
-                  <input type="text" placeholder="Auto-generated" disabled />
-                </div>
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>
-                  Description <span>*</span>
-                </label>
-
-                <div className={styles.inputWithIcon}>
-                  <FiFileText size={18} />
-                  <input
-                    type="text"
-                    placeholder="Enter invoice description"
-                    {...register("description")}
-                  />
-                </div>
-                {errors.description && (
-                  <small>{errors.description.message}</small>
-                )}
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>
-                  Amount (₹) <span>*</span>
-                </label>
-
-                <div className={styles.inputWithIcon}>
-                  <MdCurrencyRupee size={18} />
-                  <input
-                    type="number"
-                    min="1"
-                    placeholder="Enter invoice amount"
-                    {...register("amount")}
-                  />
-                </div>
-                {errors.amount && <small>{errors.amount.message}</small>}
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>
-                  Due Date <span>*</span>
-                </label>
-
-                <div className={styles.inputWithIcon}>
-                  <FiCalendar size={18} />
-                  <input type="date" {...register("dueDate")} />
-                </div>
-                {errors.dueDate && <small>{errors.dueDate.message}</small>}
-              </div>
-            </div>
-          )}
-        </section>
-
-        <div className={styles.formFooter}>
-          <Link to="/billing" className={styles.cancelButton}>
-            Cancel
-          </Link>
-
-          <button
-            type="submit"
-            className={styles.submitButton}
-            disabled={isSubmitting || loading}
-          >
-            <FiCheck size={18} />
-            {isSubmitting ? "Creating Invoice..." : "Create Invoice"}
-          </button>
-        </div>
-      </form>
-    </main>
+        </form>
+      </main>
+    </motion.div>
   );
 };

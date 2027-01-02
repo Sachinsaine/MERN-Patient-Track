@@ -35,6 +35,12 @@ app.use(
 //   }),
 // );
 
+app.post(
+  "api/payments/razorpay-webhook",
+  express.raw({ type: "application/json" }),
+  verifyWebHook,
+);
+
 app.use(express.json());
 app.use(cookieParser());
 
@@ -75,6 +81,9 @@ const Appointment = require("./models/AppointmentModel");
 
 const patients = require("./data/patients");
 const verifyToken = require("./middleware/authMiddleware");
+const {
+  verifyWebHook,
+} = require("./Controller/RazorpayControllers/VerifyPaymentWebhook");
 
 const PORT = process.env.PORT || 4000;
 

@@ -1,7 +1,6 @@
 /* eslint-disable no-undef */
 const Invoice = require("../../models/Invoices");
-
-/* eslint-disable no-undef */
+const razorpay = require("../../config/razorpay");
 const onlinePaymentLink = async (req, res) => {
   console.log("Online payment link API called");
 
@@ -37,14 +36,32 @@ const onlinePaymentLink = async (req, res) => {
         message: "Patient mobile number not found!",
       });
     }
+
+    const paymentLink = await razorpay.paymentLink.create({
+      amount: Math.round(remainingAmount * 100),
+      currency: "INR",
+      accept_partial: false,
+      reference_id: invoiceData.invoiceNumber,
+      description: `Payment for invoice ${invoiceData.invoiceNumber}`,
+      customer: {
+        name: invoiceData.patient.name,
+        contact: `+91${invoiceData.patient.phone_number}`,
+      },
+      notify: {
+        sms: true,
+        email: false,
+      },
+    });
+    return res.status(200).json({
+      message: "Online Payment link created successfully!",
+      payment: paymentLink,
+    });
   } catch (error) {
+    console.log("Razorpay Error:", error);
+
     return res.status(400).json({
-      message: error.message || "Failed to generate the link!",
+      message: error.message || "Payment link creation failed",
     });
   }
-
-  return res.status(200).json({
-    message: "Online payment link route is working!",
-  });
 };
 module.exports = { onlinePaymentLink };

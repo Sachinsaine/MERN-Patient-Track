@@ -13,6 +13,7 @@ import {
   FiUser,
   FiFileText,
 } from "react-icons/fi";
+import { LuArrowUpRight } from "react-icons/lu";
 import { useContext } from "react";
 import { PatientContext } from "../../context/PatientContext";
 import { motion } from "motion/react";
@@ -109,21 +110,23 @@ export const Overview = () => {
 
             return (
               <article className={styles.statCard} key={item.title}>
-                <div className={styles.cardTop}>
-                  <div className={`${styles.iconBox} ${item.iconClass}`}>
-                    <Icon size={21} />
+                <Link to={item.link}>
+                  <div className={styles.cardTop}>
+                    <div className={`${styles.iconBox} ${item.iconClass}`}>
+                      <Icon size={21} />
+                    </div>
+
+                    <p className={styles.cardTitle}>{item.title}</p>
                   </div>
 
-                  <Link to={item.link}>
-                    <FiArrowUpRight className={styles.arrowIcon} size={18} />
-                  </Link>
-                </div>
+                  <h2>{item.value}</h2>
 
-                <p className={styles.cardTitle}>{item.title}</p>
-
-                <h2>{item.value}</h2>
-
-                <span className={styles.cardChange}>{item.change}</span>
+                  <span className={styles.cardChange}>
+                    <LuArrowUpRight className={styles.arrowIcon} size={18} />
+                    {item.change}
+                  </span>
+                </Link>
+                {/* <span className={styles.cardChange}></span> */}
               </article>
             );
           })}

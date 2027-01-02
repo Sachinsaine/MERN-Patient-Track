@@ -162,7 +162,7 @@
 }
 
 .statCard {
-  min-height: 185px;
+  /* min-height: 185px; */
 
   padding: 1.25rem;
 
@@ -190,8 +190,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
-  margin-bottom: 1rem;
+  flex-direction: row-reverse;
+  /* margin-bottom: 1rem; */
 }
 
 .arrowIcon {
@@ -249,10 +249,11 @@
 }
 
 .cardChange {
-  margin-top: auto;
-
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   color: var(--color-teal-dark);
-
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -624,7 +625,7 @@
   }
 
   .statCard {
-    min-height: 155px;
+    /* min-height: 155px; */
 
     padding: 1rem;
 
@@ -650,6 +651,9 @@
     flex-direction: column-reverse;
     align-items: center;
   }
+  .quickActions {
+    width: 100%;
+  }
 }
 
 @media (max-width: 380px) {
@@ -672,7 +676,9 @@
 
     min-height: 145px;
   }
-
+  .quickActions {
+    width: 100%;
+  }
   .cardTitle {
     font-size: 0.72rem;
   }

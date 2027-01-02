@@ -65,7 +65,6 @@ export const Billing = () => {
 
     return filterByName && filterByDropdown;
   });
-  console.log(filterInvoices);
 
   const handleOpenDialog = (invoice) => {
     setOpen(true);
@@ -244,7 +243,6 @@ export const Billing = () => {
                   <tbody>
                     {loading ? (
                       <tr>
-                        {/* <td colSpan="5">Loading invoices...</td> */}
                         <Loader />
                       </tr>
                     ) : error ? (
@@ -254,6 +252,16 @@ export const Billing = () => {
                     ) : invoices.length === 0 ? (
                       <tr>
                         <td colSpan="5">No invoices found.</td>
+                      </tr>
+                    ) : filterInvoices.length === 0 ? (
+                      <tr>
+                        <td colSpan="5" className={styles.emptyCell}>
+                          <div className={styles.emptyState}>
+                            <LuFileText size={35} />
+                            <h3>Patient Invoice Not Found!</h3>
+                            <p>No invoices match your search criteria.</p>
+                          </div>
+                        </td>
                       </tr>
                     ) : (
                       filterInvoices.map((invoice) => (

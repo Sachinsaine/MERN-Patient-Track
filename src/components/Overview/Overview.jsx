@@ -8,7 +8,6 @@ import {
   FiCalendar,
   FiClipboard,
   FiCreditCard,
-  FiArrowUpRight,
   FiArrowRight,
   FiUser,
   FiFileText,

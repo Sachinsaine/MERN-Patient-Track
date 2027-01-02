@@ -1,4 +1,3 @@
-
 .page {
   display: flex;
   flex-direction: column;
@@ -42,7 +41,6 @@
   white-space: nowrap;
 }
 
-
 .card {
   width: 100%;
   min-width: 0;
@@ -52,7 +50,6 @@
   background: #ffffff;
   box-shadow: var(--shadow-card);
 }
-
 
 .summary {
   display: grid;
@@ -122,7 +119,6 @@
   font-weight: 700;
 }
 
-
 .groupCard {
   display: flex;
   justify-content: space-between;
@@ -170,7 +166,6 @@
   color: #1e293b;
 }
 
-
 .tabHeader {
   display: flex;
   align-items: center;
@@ -184,7 +179,6 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
-
 
 .filters {
   display: flex;
@@ -223,7 +217,6 @@
   cursor: pointer;
 }
 
-
 .tableWrap {
   width: 100%;
   margin-top: 1.5rem;
@@ -238,7 +231,6 @@
   border-collapse: collapse;
   text-align: left;
 }
-
 
 .table th:nth-child(1),
 .table td:nth-child(1),
@@ -283,7 +275,6 @@
   font-weight: 600;
   color: var(--color-navy);
 }
-
 
 .actions {
   display: flex;
@@ -347,7 +338,6 @@
   color: #fff;
   background: var(--color-teal-dark);
 }
-
 
 .tabContent {
   min-height: 250px;
@@ -425,7 +415,6 @@
   font-size: 14px;
 }
 
-
 .formCard {
   width: 100%;
   max-width: 1100px;
@@ -441,13 +430,47 @@
   overflow: hidden;
 }
 
-
 .section {
   /* padding: 25px 30px;
   border-bottom: 1px solid #edf0f4; */
   background: #fff;
 }
+.emptyCell {
+  padding: 0 !important;
+  white-space: normal !important;
+}
 
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 250px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2rem;
+  color: var(--color-muted);
+  text-align: center;
+  background: #fafcfd;
+}
+
+.emptyState svg {
+  color: var(--color-teal);
+  margin-bottom: 0.25rem;
+}
+
+.emptyState h3 {
+  color: var(--color-navy);
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.emptyState p {
+  font-size: 0.85rem;
+  margin: 0;
+}
 .sectionHeader {
   display: flex;
   align-items: center;
@@ -490,7 +513,6 @@
 
   font-size: 13px;
 }
-
 
 .formGrid {
   display: grid;
@@ -563,7 +585,6 @@
   cursor: pointer;
 }
 
-
 .inputWithIcon {
   position: relative;
 
@@ -601,7 +622,6 @@
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08) !important;
 }
 
-
 .formFooter {
   display: flex;
 
@@ -614,7 +634,6 @@
   width: 100%;
   background: #fbfcfd;
 }
-
 
 .cancelButton {
   height: 44px;
@@ -693,7 +712,6 @@
   cursor: not-allowed;
 }
 
-
 @media (max-width: 768px) {
   .page {
     padding: 0;
@@ -731,7 +749,6 @@
   }
 }
 
-
 @media (max-width: 1024px) {
   .summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -741,7 +758,6 @@
     flex-wrap: wrap;
   }
 }
-
 
 @media (max-width: 640px) {
   .page {
@@ -858,7 +874,6 @@
     padding: 1rem;
   }
 }
-
 
 @media (max-width: 360px) {
   .card {
